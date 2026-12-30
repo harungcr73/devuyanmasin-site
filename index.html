@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Don't Wake the Giant: Village | Build on a sleeping giant">Dev Uyanmasın! | Devin göbeğinde köy kurma oyunu</title>
+<meta name="description" content="Köyün uyuyan bir devin göbeğinde. Bina kur, kaşıntısını ovala, dumanı dağıt, sabaha kadar uyandırma. 32 gece, 8 dev. Tarayıcıda hemen oyna." data-en="Your village sits on a sleeping giant. Build, rub the itch, pop the smoke and keep him asleep until morning. 32 nights, 8 giants. Play it in your browser.">
+<meta name="theme-color" content="#16205a">
+<link rel="canonical" href="https://devuyanmasin.vercel.app/">
+<link rel="alternate" hreflang="tr" href="https://devuyanmasin.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://devuyanmasin.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://devuyanmasin.vercel.app/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR" data-en="en_US">
+<meta property="og:title" content="Dev Uyanmasın!" data-en="Don't Wake the Giant: Village">
+<meta property="og:description" content="Köyün uyuyan bir devin göbeğinde. Sabaha kadar uyandırma. Sitede hemen oynayabilirsin." data-en="Your village sits on a sleeping giant. Keep him asleep until morning. Play right on the page.">
+<meta property="og:image" content="https://devuyanmasin.vercel.app/assets/img/og_tr.jpg" data-en="https://devuyanmasin.vercel.app/assets/img/og_en.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:url" content="https://devuyanmasin.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6853290729">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Dev Uyanmasın!","alternateName":["Don't Wake the Giant: Village","Don't Wake the Giant!","Dev Uyanmasın: Köy Kurma Oyunu"],"description":"Uyuyan bir devin göbeğinde köy kurduğun strateji oyunu: 32 gece, 8 dev, 13 muska.","genre":["Strategy","Casual"],"gamePlatform":["iOS"],"operatingSystem":"iOS","applicationCategory":"GameApplication","playMode":"SinglePlayer","inLanguage":["tr","en","es","pt","fr","de","ru","ar","hi","id","zh","ja"],"image":"https://devuyanmasin.vercel.app/assets/img/og_tr.jpg","url":"https://devuyanmasin.vercel.app/","installUrl":"https://apps.apple.com/app/id6853290729","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"CyberWeb Studio"},"publisher":{"@type":"Organization","name":"CyberWeb Studio"}}
+</script>
+</head>
+<body>
+<main>
+<section class="hero" id="top" data-faz="bekle" aria-labelledby="t-hero">
+  <canvas id="sahne" role="img" aria-label="Uyuyan bir dev ve göbeğindeki köy" data-en-label="A sleeping giant with a village on its belly"></canvas>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="/assets/img/icon.webp" alt="" width="44" height="44"><span data-en="Don't Wake the Giant!">Dev Uyanmasın!</span></a>
+    <nav class="nav-links" aria-label="Bölümler" data-en-label="Sections"><a href="#devler" data-en="The giants">Devler</a><a href="#koy" data-en="Your village">Köyün</a><a href="#gun" data-en="Daily Giant">Günün Devi</a></nav>
+    <button class="chip" id="sessiz" type="button" aria-pressed="false" data-en="Mute">Sesi kapat</button>
+    <a class="chip" id="dil" href="/en/" hreflang="en" lang="en" data-en="Türkçe">English</a>
+  </header>
+  <div class="giris">
+    <h1 id="t-hero" data-en="Shhh! Your village is on a sleeping giant.">Şşşt! Köyün, uyuyan bir devin göbeğinde.</h1>
+    <p data-en="Build, earn gold and keep him asleep until morning. The first night takes one minute, right here.">Bina kur, altın kazan, sabaha kadar uyandırma. İlk gece bir dakika sürüyor, hemen burada.</p>
+    <div class="row"><button class="btn" id="basla" type="button" data-en="Start the night">Geceyi başlat</button><a class="btn koyu" href="https://apps.apple.com/app/id6853290729" rel="noopener" data-en="Get it on the App Store">App Store'dan indir</a></div>
+  </div>
+  <div class="hud" aria-hidden="true"><div class="ust"><b id="altin"></b><b id="saat"></b><span class="cubuk"><i id="kazanc"></i><em></em><em></em><em></em></span></div><div class="uyku"><i id="uyku"></i><span id="uyku-t"></span></div><p id="ipucu"></p></div>
+  <div class="kartlar" id="kartlar" role="group" aria-label="Binalar" data-en-label="Buildings"></div>
+  <div class="sonuc" id="sonuc" role="status" hidden>
+    <div class="yildizlar" id="yildizlar" aria-hidden="true"></div><h2 id="sonuc-t"></h2><p id="sonuc-p"></p>
+    <div class="row"><button class="btn" id="ileri" type="button"></button><button class="btn koyu" id="tekrar" type="button" data-en="Play again">Bir daha oyna</button></div>
+  </div>
+</section>
+<div class="sira"><div class="wrap"><p data-en="Pick who sleeps tonight:">Bu gece kim uyuyor?</p><div class="row" id="geceler" role="group" aria-label="Gece seç" data-en-label="Pick a night"><button type="button" aria-pressed="true" data-en="Big Grandpa">Koca Dede</button><button type="button" aria-pressed="false" data-en="Blaze Boss">Ateş Ağa</button><button type="button" aria-pressed="false" data-en="Greedy Gus">Pisboğaz Paşa</button></div></div></div>
+
+<section class="devler" id="devler" aria-labelledby="t-dev">
+  <div class="wrap">
+    <h2 id="t-dev" data-en="Eight giants, eight strange habits">Sekiz dev, sekiz ayrı huy</h2>
+    <p class="lead" data-en="Tap a giant to hear it talk in its sleep. The voices are in Turkish.">Birine dokun, uykusunda ne sayıkladığını dinle.</p>
+    <div class="yatak">
+      <canvas id="buyuk" role="img" aria-label="Seçtiğin dev" data-en-label="The giant you picked"></canvas>
+      <div class="anlat"><p class="laf" id="laf" role="status"></p><h3 id="dev-ad"></h3><p id="dev-huy"></p></div>
+    </div>
+    <div class="kafalar" id="kafalar" role="group" aria-label="Dev seç" data-en-label="Pick a giant"></div>
+  </div>
+</section>
+
+<section class="koy" id="koy" aria-labelledby="t-koy">
+  <div class="wrap">
+    <h2 id="t-koy" data-en="From a hamlet to the Giant Capital">Mezradan Dev Başkent'e</h2>
+    <p class="lead" data-en="The gold you save each night builds a village that stays. Drag the slider and watch it grow.">Geceden kalan altınla kalıcı köyünü kurarsın. Çubuğu sürükle, büyümesini izle.</p>
+  </div>
+  <canvas id="koycanvas" role="img" aria-label="Kalıcı köy" data-en-label="Your permanent village"></canvas>
+  <div class="wrap kaydir"><label for="koysev"><b id="unvan"></b> <span id="koysay"></span></label><input type="range" id="koysev" min="0" max="40" value="14"></div>
+</section>
+
+<section class="gun" id="gun" aria-labelledby="t-gun">
+  <div class="wrap ikili">
+    <canvas id="guncanvas" role="img" aria-label="Bugünün devi" data-en-label="Today's giant"></canvas>
+    <div>
+      <h2 id="t-gun"><span data-en="Today's giant:">Bugünün devi:</span> <span id="gun-ad"></span></h2>
+      <p class="lead" id="gun-ac"></p>
+      <p data-en="The game picks a new giant with a new twist every day, the same one for everybody. Come back each day and the reward grows.">Oyun her gün başka bir devi başka bir tuhaflıkla getirir, herkese aynısı çıkar. Üst üste atlattıkça ödül büyür.</p>
+      <p id="gun-say" class="say"></p>
+    </div>
+  </div>
+</section>
+
+<section class="oyun" id="oyun" aria-labelledby="t-oyun">
+  <div class="wrap">
+    <h2 id="t-oyun" data-en="What's waiting in the full game">Oyunun tamamında neler var?</h2>
+    <dl class="liste">
+      <div><dt data-en="32 nights">32 gece</dt><dd data-en="Win three stars, then try the same night again under a Full Moon.">Üç yıldızı topla, sonra aynı geceyi Dolunay'da dene.</dd></div>
+      <div><dt data-en="13 charms">13 muska</dt><dd data-en="In the middle of the night you pick one of three. No two nights play the same.">Gecenin ortasında üçünden birini seçersin, aynı gece bir daha aynı geçmez.</dd></div>
+      <div><dt data-en="Endless Night">Sonsuz Gece</dt><dd data-en="No sunrise. See how long you can keep the giant asleep.">Sabah olmaz. Devi ne kadar uyutabildiğine bak.</dd></div>
+      <div><dt data-en="12 languages">12 dil</dt><dd data-en="Played with one finger, about two minutes a night.">Tek parmakla oynanır, bir gece iki dakika kadar sürer.</dd></div>
+    </dl>
+  </div>
+  <div class="serit" id="serit" tabindex="0" role="group" aria-label="Oyundan görüntüler" data-en-label="Screenshots">
+    <img src="/assets/shots/tr_1.webp" width="540" height="960" alt="Dönek Sultan'ın göbeğinde kurulmuş köy" data-en-label="A village on Queen Tumble's belly" loading="lazy"><img src="/assets/shots/tr_2.webp" width="540" height="960" alt="Kaşıntı, duman ve sinek aynı anda gelirken yedili seri" data-en-label="A streak of seven while itches, smoke and a fly arrive together" loading="lazy"><img src="/assets/shots/tr_3.webp" width="540" height="960" alt="Ateş Ağa'nın gecesinde iki bina yanıyor" data-en-label="Two buildings on fire on Blaze Boss's night" loading="lazy"><img src="/assets/shots/tr_4.webp" width="540" height="960" alt="Üç muskadan birini seçme ekranı" data-en-label="Choosing one of three charms" loading="lazy"><img src="/assets/shots/tr_5.webp" width="540" height="960" alt="Gündüz gözüyle kalıcı köy" data-en-label="The permanent village in daylight" loading="lazy"><img src="/assets/shots/tr_6.webp" width="540" height="960" alt="Günün Devi ekranı" data-en-label="The Daily Giant screen" loading="lazy">
+  </div>
+</section>
+
+<section class="sabah" id="indir" aria-labelledby="t-son">
+  <div class="wrap">
+    <h2 id="t-son" data-en="It's morning, and he's still asleep.">Sabah oldu, dev hâlâ uyuyor.</h2>
+    <p class="lead" data-en="Tonight it's your turn. The game is free on iPhone; the Google Play version is in closed testing.">Bu gece sıra sende. Oyun iPhone'da ücretsiz, Google Play sürümü kapalı testte.</p>
+    <div class="row"><a class="btn" href="https://apps.apple.com/app/id6853290729" rel="noopener" data-en="Get it on the App Store">App Store'dan indir</a><a class="btn koyu" href="#top" data-en="Play one more night here">Burada bir gece daha oyna</a></div>
+  </div>
+  <canvas id="sabahcanvas" role="img" aria-label="Sabah güneşinde uyuyan dev" data-en-label="The giant asleep in the morning sun"></canvas>
+</section>
+</main>
+<button class="bekci" id="bekci" type="button" aria-label="Köşede uyuyan dev, okşa" data-en-label="Giant asleep in the corner, pet it" hidden><canvas width="1" height="1"></canvas><span id="bekci-laf" hidden></span></button>
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü" data-en-label="Footer"><a href="/destek/" data-en="Support">Destek</a><a href="/gizlilik/" data-en="Privacy">Gizlilik</a><a href="https://misafirgeliyor.vercel.app/" data-en="Our other game: Guests Are Coming!">Diğer oyunumuz: Misafir Geliyor!</a></nav></div></footer>
+<script src="/js/ciz.js"></script>
+<script src="/js/ses.js"></script>
+<script src="/js/koy.js"></script>
+<script src="/js/sahne.js"></script>
+<script src="/js/oyun.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>
