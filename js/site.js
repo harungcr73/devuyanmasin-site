@@ -62,7 +62,7 @@
   addEventListener("scroll", () => { const d = Math.abs(scrollY - sy); sy = scrollY; bk.hidden = scrollY < innerHeight * .8; if (!bk.hidden && !uyandi) bu = Math.min(100, bu + Math.min(d, 260) / 30); }, { passive: true });
   bk.onclick = () => { S.uyandir(); oksa = 1; if (uyandi || bu > 40) { uyandi = false; bu = 0; mutlu = 2.4; lafla(["Ohh, tam orası.", "Ahh, right there."], 2.4); S.konus("e_kasi", .8); } else { bu = Math.min(100, bu + 12); mutlu = 1; S.cal("oh", 1, .5); } };
   function cizBekci(q, dt) {
-    if (bk.hidden) return; if (!uyandi) bu = Math.max(0, bu - dt * 11); if (bu >= 100 && !uyandi) { uyandi = true; bu = 100; lafla(["Yavaş kaydır, uyuyorum burada! Okşa da uyuyayım.", "Scroll softly, I'm sleeping here! Pet me back to sleep."], 6); S.konus("e_uyan3", .8); }
+    if (bk.hidden) return; if (!uyandi) bu = Math.max(0, bu - dt * 11); if (bu > 95 && !uyandi) { uyandi = true; bu = 100; lafla(["Yavaş kaydır, uyuyorum burada! Okşa da uyuyayım.", "Scroll softly, I'm sleeping here! Pet me back to sleep."], 6); S.konus("e_uyan3", .8); }
     lafS -= dt; if (lafS < 0 && !bl.hidden) bl.hidden = true; oksa = Math.max(0, oksa - dt); mutlu = Math.max(0, mutlu - dt); const c = bk.firstChild; kafa(c, 0, q, bu, { acik: uyandi, mutlu: mutlu > 0, agiz: lafS > 0 ? S.agiz() : 0 }, 3.4);
   }
 
